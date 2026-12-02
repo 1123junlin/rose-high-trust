@@ -124,7 +124,7 @@ footer .logo{width:64px;margin-bottom:10px}footer p{opacity:.85}
 .row input{flex:1;min-height:44px;font:16px var(--sans);border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink)}
 .ib{flex:none;min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:500 15px var(--sans);padding:0 12px;cursor:pointer;white-space:nowrap}
 .ib[aria-pressed=true]{background:#E0A235;border-color:#E0A235;color:#0E2A45}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips a{flex:none;font-size:15px;color:var(--head);text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--soft);min-height:36px;display:flex;align-items:center}
 .chips a .num{color:var(--sky);margin-right:4px}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #E0A235;outline-offset:2px}
@@ -138,7 +138,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #E0A2
 .ov .t span{position:relative;line-height:30px;padding-left:10px;font-weight:500;color:var(--head)}
 .ov .v{text-align:right;font-family:var(--latin);font-weight:600;color:var(--head)}
 /* QA card */
-.qc{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:22px 0;overflow:hidden;scroll-margin-top:150px}
+.qc{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:22px 0;overflow:hidden;scroll-margin-top:96px}
 .qc>header{background:#1A3D63;color:#FBF9F3;padding:16px 18px}
 .qc>header .no{font:600 15px var(--latin);color:#E0A235}
 .qc>header h3{color:#FBF9F3;margin:2px 0 4px;font-size:24px}
@@ -168,9 +168,13 @@ mark{background:#E0A235;color:#0E2A45;border-radius:3px;padding:0 2px}
 .empty{text-align:center;padding:30px 0;opacity:.8}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0E2A45;color:#FBF9F3;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
-#notes section{scroll-margin-top:170px}
-.kws{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
-.kws .kl{flex:none;font-size:14px;font-weight:700;color:var(--sky)}
+#notes section{scroll-margin-top:96px}
+.filters .in{max-width:760px;margin:0 auto;padding:12px 16px 4px;display:grid;gap:8px}
+.fl{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--sky)}
+.kwwrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kws{display:contents}
+.hitrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.clr{flex:none;border:1px solid var(--line);background:var(--card);color:var(--head);border-radius:999px;min-height:36px;padding:0 12px;font:500 14px var(--sans);cursor:pointer}
 .kws button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #E0A235;background:var(--card);color:var(--head);font:500 15px var(--sans);cursor:pointer}
 .kws button[aria-pressed=true]{background:#E0A235;color:#0E2A45;font-weight:700}
 .back{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:15;border:0;border-radius:999px;background:#1A3D63;color:#FBF9F3;font:700 15px var(--sans);padding:12px 20px;min-height:48px;box-shadow:0 8px 24px -8px rgba(14,42,69,.6);cursor:pointer;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -199,11 +203,12 @@ mark{background:#E0A235;color:#0E2A45;border-radius:3px;padding:0 2px}
 <button type="button" data-v="qa" aria-pressed="true">十大痛點 QA</button>
 <button type="button" data-v="notes" aria-pressed="false">精煉筆記</button>
 </div>
-<div class="row">
-<div class="kws" id="kws" role="group" aria-label="依關鍵字篩選"></div>
-<button class="ib" type="button" id="fav" aria-pressed="false" title="只看收藏">★ <span id="fc">0</span></button>
-</div>
-<p class="hits hidden" id="hits" role="status"></p>
+<div class="hitrow hidden" id="hitrow"><p class="hits" id="hits" role="status"></p><button class="clr" type="button" id="clr">✕ 清除</button></div>
+</div></div>
+<div class="filters"><div class="in">
+<p class="fl">關鍵字</p>
+<div class="kwwrap"><div class="kws" id="kws" role="group" aria-label="依關鍵字篩選"></div><button class="ib" type="button" id="fav" aria-pressed="false" title="只看收藏">★ 只看收藏 <span id="fc">0</span></button></div>
+<p class="fl">跳到</p>
 <div class="chips" id="chips"></div>
 </div></div>
 
@@ -568,7 +573,7 @@ const hi = (s, kw) => { const e = esc(s); if (!kw) return e; const k = esc(kw).r
 let favs = {}; try { favs = JSON.parse(localStorage.getItem('htt-fav') || '{}') || {}; } catch (e) {}
 let view = 'qa', onlyFav = false, open = {}, curKw = '', back = null;
 const KWS = ['主動', '溝通', '會議', '回饋', '信任', '衝突', '放手', '人才', '成長', '獎金', '離職', '文化'];
-function kwRender() { $('kws').innerHTML = '<span class="kl">關鍵字</span>' + KWS.map(k => `<button type="button" data-kw="${k}" aria-pressed="${curKw === k}">${k}</button>`).join(''); }
+function kwRender() { $('kws').innerHTML = KWS.map(k => `<button type="button" data-kw="${k}" aria-pressed="${curKw === k}">${k}</button>`).join(''); }
 function showBack() { let el = $('back'); if (!back) { el && el.remove(); return; } if (!el) { el = document.createElement('button'); el.id = 'back'; el.type = 'button'; el.className = 'back'; document.body.appendChild(el); } el.textContent = back.label; }
 const total = D.cats.reduce((a, c) => a + c.groups.reduce((b, g) => b + g.q.length, 0), 0);
 $('nq').textContent = total;
@@ -612,7 +617,7 @@ function render() {
   document.querySelectorAll('#notes > section').forEach(s => { const ok = !kw || s.textContent.toLowerCase().includes(kw.toLowerCase()); s.classList.toggle('hidden', !ok); if (ok) ns++; });
   $('none2').classList.toggle('hidden', ns > 0);
   const hits = $('hits');
-  hits.classList.toggle('hidden', !kw);
+  $('hitrow').classList.toggle('hidden', !kw);
   if (kw) hits.innerHTML = view === 'qa' ? `「${esc(kw)}」找到 <b>${shown}</b> 類相關 QA、<b>${qn}</b> 句 Rose 金句` : `「${esc(kw)}」找到 <b>${ns}</b> 段筆記`;
 }
 function toResults() {
@@ -629,9 +634,10 @@ function setView(v, top) {
   if (top) window.scrollTo({ top: document.querySelector('.cover').offsetHeight, behavior: 'smooth' });
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-v],[data-t],[data-k],[data-n],[data-kw],#fav,#back,.chips a,.ov a');
+  const b = e.target.closest('[data-v],[data-t],[data-k],[data-n],[data-kw],#fav,#back,#clr,.chips a,.ov a');
   if (!b) return;
-  if (b.id === 'back') { const bk = back; back = null; showBack(); curKw = bk.kw; kwRender(); setView('qa'); open[bk.id] = true; render(); window.scrollTo({ top: bk.y, behavior: 'smooth' }); }
+  if (b.id === 'clr') { curKw = ''; kwRender(); render(); }
+  else if (b.id === 'back') { const bk = back; back = null; showBack(); curKw = bk.kw; kwRender(); setView('qa'); open[bk.id] = true; render(); window.scrollTo({ top: bk.y, behavior: 'smooth' }); }
   else if (b.dataset.kw) { curKw = curKw === b.dataset.kw ? '' : b.dataset.kw; kwRender(); render(); setTimeout(toResults, 50); }
   else if (b.dataset.v) { if (b.dataset.v === 'qa') { back = null; showBack(); } setView(b.dataset.v, true); history.replaceState(null, '', '#' + b.dataset.v); }
   else if (b.dataset.t) { open[b.dataset.t] = b.getAttribute('aria-expanded') !== 'true'; render(); }
