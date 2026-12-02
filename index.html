@@ -169,6 +169,11 @@ mark{background:#E0A235;color:#0E2A45;border-radius:3px;padding:0 2px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0E2A45;color:#FBF9F3;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
 #notes section{scroll-margin-top:170px}
+.kws{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.kws .kl{flex:none;font-size:14px;font-weight:700;color:var(--sky)}
+.kws button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #E0A235;background:var(--card);color:var(--head);font:500 15px var(--sans);cursor:pointer}
+.kws button[aria-pressed=true]{background:#E0A235;color:#0E2A45;font-weight:700}
+.back{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:15;border:0;border-radius:999px;background:#1A3D63;color:#FBF9F3;font:700 15px var(--sans);padding:12px 20px;min-height:48px;box-shadow:0 8px 24px -8px rgba(14,42,69,.6);cursor:pointer;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hits{margin:0;font-size:15px;font-weight:700;color:var(--head)}
 .hits b{color:#E0A235}
 .nfoot{font-size:14px;opacity:.8;margin-top:24px}
@@ -195,7 +200,7 @@ mark{background:#E0A235;color:#0E2A45;border-radius:3px;padding:0 2px}
 <button type="button" data-v="notes" aria-pressed="false">精煉筆記</button>
 </div>
 <div class="row">
-<input type="search" id="q" placeholder="搜尋：主動、會議、獎金、離職…" aria-label="搜尋筆記與 QA">
+<div class="kws" id="kws" role="group" aria-label="依關鍵字篩選"></div>
 <button class="ib" type="button" id="fav" aria-pressed="false" title="只看收藏">★ <span id="fc">0</span></button>
 </div>
 <p class="hits hidden" id="hits" role="status"></p>
@@ -206,13 +211,13 @@ mark{background:#E0A235;color:#0E2A45;border-radius:3px;padding:0 2px}
 <section style="padding-top:28px" id="intro">
 <div class="hd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12v8H8l-4 3z"/><path d="M16 9h4v8l-3-2h-6v-2"/></svg><h2>Rose 怎麼解這十題</h2></div>
 <hr class="rule">
-<p>報名時收到 170 則真實提問，歸納成十大類，由 Lulu 與張益豪醫師當晚逐題請教 Rose。點開每一類，看 Rose 的金句與直播時間點；按 ★ 收藏想帶回團隊的那句。</p>
+<p>報名時收到 170 則真實提問，歸納成十大類，由 Lulu 與張益豪醫師當晚逐題請教 Rose。點開每一類，看 Rose 的金句；按 ★ 收藏想帶回團隊的那句，再按上方 ★ 就能只看收藏。</p>
 <div class="ov" id="ov" aria-label="各類提問人數"></div>
 <p class="note">長條為該類合併的提問人數。</p>
 </section>
 <div id="cards"></div>
 <p class="empty hidden" id="none">沒有符合的內容，換個關鍵字試試。</p>
-<p class="nfoot">金句依講座原意濃縮，括號為直播錄影時間點。課程對應章節依 Rose 線上課程公開課綱整理。</p>
+<p class="nfoot">金句依講座原意濃縮。課程對應章節依 Rose 線上課程公開課綱整理。</p>
 </main>
 
 <main class="wrap hidden" id="notes">
@@ -561,7 +566,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hi = (s, kw) => { const e = esc(s); if (!kw) return e; const k = esc(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return e.replace(new RegExp(k, 'gi'), m => '<mark>' + m + '</mark>'); };
 let favs = {}; try { favs = JSON.parse(localStorage.getItem('htt-fav') || '{}') || {}; } catch (e) {}
-let view = 'qa', onlyFav = false, open = {};
+let view = 'qa', onlyFav = false, open = {}, curKw = '', back = null;
+const KWS = ['主動', '溝通', '會議', '回饋', '信任', '衝突', '放手', '人才', '成長', '獎金', '離職', '文化'];
+function kwRender() { $('kws').innerHTML = '<span class="kl">關鍵字</span>' + KWS.map(k => `<button type="button" data-kw="${k}" aria-pressed="${curKw === k}">${k}</button>`).join(''); }
+function showBack() { let el = $('back'); if (!back) { el && el.remove(); return; } if (!el) { el = document.createElement('button'); el.id = 'back'; el.type = 'button'; el.className = 'back'; document.body.appendChild(el); } el.textContent = back.label; }
 const total = D.cats.reduce((a, c) => a + c.groups.reduce((b, g) => b + g.q.length, 0), 0);
 $('nq').textContent = total;
 const max = Math.max(...D.cats.map(c => c.n));
@@ -573,7 +581,7 @@ function chips() {
     : D.notes.map(n => `<a href="#${n[0]}"><span class="num">${n[1]}</span>${esc(n[2])}</a>`).join('');
 }
 function render() {
-  const kw = $('q').value.trim();
+  const kw = curKw;
   let shown = 0;
   $('cards').innerHTML = D.cats.map(c => {
     const id = 't' + (+c.no);
@@ -589,9 +597,9 @@ function render() {
     return `<article class="qc" id="${id}"><header><span class="no">${c.no}/</span><h3>${hi(c.name, kw)}</h3><small>${c.n} 位提問・${cnt + (sum ? 1 : 0)} 句 Rose 金句</small></header><div class="b">
       <span class="lab">主持人提問</span><p class="ask">${hi(c.ask, kw)}</p>
       <span class="lab">大家試過</span><div class="tried">${c.tried.map(t => `<span>${hi(t, kw)}</span>`).join('')}</div><p class="tn">結果：${esc(c.triedNote)}</p>
-      ${sum ? `<div class="sum"><small>ROSE 一句話總結</small><p>「${hi(sum.q[0][0], kw)}」</p>${sum.q[0][1] ? `<span class="tc">${esc(sum.q[0][1])}</span>` : ''}</div>` : ''}
+      ${sum ? `<div class="sum"><small>ROSE 一句話總結</small><p>「${hi(sum.q[0][0], kw)}」</p></div>` : ''}
       <button class="more" type="button" data-t="${id}" aria-expanded="${expanded}">${expanded ? '收合 Rose 金句' : '展開 ' + cnt + ' 句 Rose 金句'}</button>
-      <div class="qs${expanded ? '' : ' hidden'}">${groups.map(g => `<h4>${hi(g.h, kw)}</h4><ul>${g.q.map(q => `<li><div><p>「${hi(q.t, kw)}」</p>${q.tc ? `<span class="tc">${esc(q.tc)}</span>` : ''}</div><button class="star" type="button" data-k="${q.k}" aria-pressed="${!!favs[q.k]}" aria-label="收藏這句">★</button></li>`).join('')}</ul>`).join('')}</div>
+      <div class="qs${expanded ? '' : ' hidden'}">${groups.map(g => `<h4>${hi(g.h, kw)}</h4><ul>${g.q.map(q => `<li><div><p>「${hi(q.t, kw)}」</p></div><button class="star" type="button" data-k="${q.k}" aria-pressed="${!!favs[q.k]}" aria-label="收藏這句">★</button></li>`).join('')}</ul>`).join('')}</div>
       <div class="map"><b>課程對應</b>｜${esc(c.course)}<br><b>相關筆記</b>｜<a href="#${c.note[0]}" data-n="${c.note[0]}">第 ${c.note[1]} 章 ${esc(c.note[2])} →</a></div>
     </div></article>`;
   }).join('');
@@ -608,7 +616,7 @@ function render() {
   if (kw) hits.innerHTML = view === 'qa' ? `「${esc(kw)}」找到 <b>${shown}</b> 類相關 QA、<b>${qn}</b> 句 Rose 金句` : `「${esc(kw)}」找到 <b>${ns}</b> 段筆記`;
 }
 function toResults() {
-  const kw = $('q').value.trim(); if (!kw) return;
+  const kw = curKw; if (!kw) return;
   const tgt = view === 'qa' ? $('cards') : document.querySelector('#notes > section:not(.hidden)');
   if (tgt) window.scrollTo({ top: tgt.getBoundingClientRect().top + window.scrollY - document.querySelector('.tbar').offsetHeight - 8, behavior: 'smooth' });
 }
@@ -621,17 +629,18 @@ function setView(v, top) {
   if (top) window.scrollTo({ top: document.querySelector('.cover').offsetHeight, behavior: 'smooth' });
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-v],[data-t],[data-k],[data-n],#fav,.chips a,.ov a');
+  const b = e.target.closest('[data-v],[data-t],[data-k],[data-n],[data-kw],#fav,#back,.chips a,.ov a');
   if (!b) return;
-  if (b.dataset.v) { setView(b.dataset.v, true); history.replaceState(null, '', '#' + b.dataset.v); }
+  if (b.id === 'back') { const bk = back; back = null; showBack(); curKw = bk.kw; kwRender(); setView('qa'); open[bk.id] = true; render(); window.scrollTo({ top: bk.y, behavior: 'smooth' }); }
+  else if (b.dataset.kw) { curKw = curKw === b.dataset.kw ? '' : b.dataset.kw; kwRender(); render(); setTimeout(toResults, 50); }
+  else if (b.dataset.v) { if (b.dataset.v === 'qa') { back = null; showBack(); } setView(b.dataset.v, true); history.replaceState(null, '', '#' + b.dataset.v); }
   else if (b.dataset.t) { open[b.dataset.t] = b.getAttribute('aria-expanded') !== 'true'; render(); }
   else if (b.dataset.k) { favs[b.dataset.k] = !favs[b.dataset.k]; if (!favs[b.dataset.k]) delete favs[b.dataset.k]; try { localStorage.setItem('htt-fav', JSON.stringify(favs)); } catch (er) {} toast(favs[b.dataset.k] ? '已收藏' : '已取消收藏'); render(); }
-  else if (b.dataset.n) { e.preventDefault(); setView('notes'); $('q').value = ''; render(); document.getElementById(b.dataset.n)?.scrollIntoView({ behavior: 'smooth' }); }
+  else if (b.dataset.n) { e.preventDefault(); const card = b.closest('.qc'); back = { id: card.id, y: window.scrollY, kw: curKw, label: '← 回到 QA：' + card.querySelector('h3').textContent }; curKw = ''; kwRender(); showBack(); setView('notes'); document.getElementById(b.dataset.n)?.scrollIntoView({ behavior: 'smooth' }); }
   else if (b.id === 'fav') { onlyFav = !onlyFav; b.setAttribute('aria-pressed', onlyFav); render(); }
   else if (b.closest('.chips') || b.closest('.ov')) { const id = b.getAttribute('href').slice(1); if (id.startsWith('t')) open[id] = true; render(); e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
 });
-let st; $('q').addEventListener('input', () => { render(); clearTimeout(st); st = setTimeout(toResults, 700); });
-$('q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(st); toResults(); $('q').blur(); } });
+kwRender();
 const h = location.hash.slice(1);
 if (h === 'notes' || /^s\d+$|^cov$/.test(h)) setView('notes'); else setView('qa');
 render();
