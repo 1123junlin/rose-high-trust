@@ -139,9 +139,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #E0A2
 .ov .v{text-align:right;font-family:var(--latin);font-weight:600;color:var(--head)}
 /* QA card */
 .qc{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:22px 0;overflow:hidden;scroll-margin-top:96px}
-.qc>header{background:#1A3D63;color:#FBF9F3;padding:16px 18px}
+.qc>header{background:#1A3D63;color:#FBF9F3;padding:16px 18px;display:flex;align-items:baseline;gap:10px}
 .qc>header .no{font:600 15px var(--latin);color:#E0A235}
-.qc>header h3{color:#FBF9F3;margin:2px 0 4px;font-size:24px}
+.qc>header h3{color:#FBF9F3;margin:0;font-size:24px}
 .qc>header small{font-size:14px;opacity:.88;display:block;line-height:1.6}
 .qc .b{padding:16px 18px 6px}
 .ask{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--head);border-left:3px solid #5E8CB5;padding:2px 0 2px 14px;margin:0 0 14px}
@@ -599,7 +599,7 @@ function render() {
     shown++;
     const expanded = open[id] || !!kw || onlyFav;
     const cnt = all.reduce((a, g) => a + g.q.length, 0);
-    return `<article class="qc" id="${id}"><header><span class="no">${c.no}/</span><h3>${hi(c.name, kw)}</h3><small>${c.n} 位提問・${cnt + (sum ? 1 : 0)} 句 Rose 金句</small></header><div class="b">
+    return `<article class="qc" id="${id}"><header><span class="no">${c.no}/</span><h3>${hi(c.name, kw)}</h3></header><div class="b">
       <span class="lab">主持人提問</span><p class="ask">${hi(c.ask, kw)}</p>
       <span class="lab">大家試過</span><div class="tried">${c.tried.map(t => `<span>${hi(t, kw)}</span>`).join('')}</div><p class="tn">結果：${esc(c.triedNote)}</p>
       ${sum ? `<div class="sum"><small>ROSE 一句話總結</small><p>「${hi(sum.q[0][0], kw)}」</p></div>` : ''}
