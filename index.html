@@ -111,10 +111,14 @@ footer .logo{width:64px;margin-bottom:10px}footer p{opacity:.85}
 
 
 /* ===== v2：一次一題的閱讀器 ===== */
-.dm{padding:20px 0 4px}
-.dmin{max-width:760px;margin:0 auto;padding:0 16px;display:grid;gap:12px}
-.dm img{display:block;width:100%;height:auto;border-radius:14px}
-.cta{display:flex;justify-content:center;align-items:center;min-height:54px;border-radius:999px;background:#E0A235;color:#0E2A45;font:700 18px var(--sans);text-decoration:none;box-shadow:0 8px 20px -10px rgba(224,162,53,.8)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "s" "dm" "st"}
+.hero h1{grid-area:h}.hero .s{grid-area:s}.hero .dm{grid-area:dm}.hero .stats{grid-area:st}
+.cover h1{font-size:clamp(38px,11vw,64px)}
+.dbr{display:none}
+.dm{display:grid;gap:12px;margin-top:20px}
+.dm img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.cta{display:flex;justify-content:center;align-items:center;min-height:54px;border-radius:999px;background:#E0A235;color:#0E2A45;font:700 18px var(--sans);text-decoration:none}
+@media(min-width:820px){.cover .hero{max-width:1080px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"h dm" "s dm" "st dm";column-gap:40px;align-content:center}.hero .dm{margin-top:0;align-self:center}.dbr{display:inline}.cover h1{font-size:clamp(56px,6vw,76px)}}
 .cta:active{transform:translateY(1px)}
 
 .top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -214,9 +218,13 @@ footer{margin-top:0}
 </style>
 </head>
 <body>
-<header class="cover"><div class="wrap">
-<h1>高信任<br><em>團隊實戰</em></h1>
+<header class="cover"><div class="wrap hero">
+<h1>高信任<br class="dbr"><em>團隊實戰</em></h1>
 <p class="s">主講 Rose 鄒開蓮｜主辦 Lulu 邦鉑科技｜協辦 白袍人生學院 張益豪醫師</p>
+<div class="dm">
+<a href="https://hi.cw.com.tw/u/kqrrLSW/" target="_blank" rel="noopener"><img src="assets/rose-dm.jpg" width="1080" height="608" alt="鄒開蓮的高信任團隊實戰：透明溝通 × 心理安全感 × 高效協作" loading="eager"></a>
+<a class="cta" href="https://hi.cw.com.tw/u/kqrrLSW/" target="_blank" rel="noopener">報名 Rose 完整課程 →</a>
+</div>
 <div class="stats">
 <div><b>170</b><span>則真實提問</span></div>
 <div><b>10</b><span>大類痛點</span></div>
@@ -224,10 +232,6 @@ footer{margin-top:0}
 </div>
 </div></header>
 
-<section class="dm"><div class="dmin">
-<a href="https://hi.cw.com.tw/u/kqrrLSW/" target="_blank" rel="noopener"><img src="assets/rose-dm.jpg" width="1080" height="608" alt="鄒開蓮的高信任團隊實戰：透明溝通 × 心理安全感 × 高效協作" loading="eager"></a>
-<a class="cta" href="https://hi.cw.com.tw/u/kqrrLSW/" target="_blank" rel="noopener">報名 Rose 完整課程 →</a>
-</div></section>
 <div class="top"><div class="in">
 <div class="seg" role="group" aria-label="切換內容">
 <button type="button" data-v="qa" aria-pressed="true">十大痛點 QA</button>
