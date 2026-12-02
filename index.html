@@ -115,6 +115,8 @@ footer .logo{width:64px;margin-bottom:10px}footer p{opacity:.85}
 .hero h1{grid-area:h}.hero .s{grid-area:s}.hero .dm{grid-area:dm}.hero .stats{grid-area:st}
 .cover h1{font-size:clamp(38px,11vw,64px)}
 .dbr{display:none}
+.nw{display:inline-block}
+@media(max-width:439px){.sep{display:none}.cover .s .nw{display:block}}
 .dm{display:grid;gap:12px;margin-top:20px}
 .dm img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
 .cta{display:flex;justify-content:center;align-items:center;min-height:54px;border-radius:999px;background:#E0A235;color:#0E2A45;font:700 18px var(--sans);text-decoration:none}
@@ -220,7 +222,7 @@ footer{margin-top:0}
 <body>
 <header class="cover"><div class="wrap hero">
 <h1>高信任<br class="dbr"><em>團隊實戰</em></h1>
-<p class="s">主講 Rose 鄒開蓮<br>主辦 Lulu 邦鉑科技｜協辦 白袍人生學院 張益豪醫師</p>
+<p class="s">主講 Rose 鄒開蓮<br><span class="nw">主辦 Lulu 邦鉑科技</span><span class="sep">｜</span><span class="nw">協辦 白袍人生學院 張益豪醫師</span></p>
 <div class="dm">
 <a href="https://hi.cw.com.tw/u/kqrrLSW/" target="_blank" rel="noopener"><img src="assets/rose-dm.jpg" width="1080" height="608" alt="鄒開蓮的高信任團隊實戰：透明溝通 × 心理安全感 × 高效協作" loading="eager"></a>
 <a class="cta" href="https://hi.cw.com.tw/u/kqrrLSW/" target="_blank" rel="noopener">報名 Rose 完整課程 →</a>
