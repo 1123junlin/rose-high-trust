@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Rose 鄒開蓮「高信任團隊實戰」講座的精煉筆記與十大痛點 QA，收錄 140 句 Rose 金句。白袍人生學院整理。">
+<meta name="description" content="Rose 鄒開蓮「高信任團隊實戰」講座的精煉筆記與十大痛點 QA，收錄 140 句 Rose 金句。">
 <meta property="og:title" content="高信任團隊實戰｜筆記與 QA">
 <meta property="og:description" content="Rose 鄒開蓮講座精煉筆記 × 十大痛點 QA，收錄 140 句 Rose 金句。">
 <meta property="og:type" content="website">
@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
+
 
 /* VOICE: 一頁帶走的課堂精煉筆記，短句、圖解、表格，看完就能用
    IDEA: 白院學員的手寫筆記被整理成「圖解卡」——每個主題一張卡、一張圖
@@ -108,124 +109,129 @@ footer .logo{width:64px;margin-bottom:10px}footer p{opacity:.85}
 @media(max-width:420px){.g3{grid-template-columns:minmax(0,1fr)}.box b{font-size:19px}}
 @media print{nav{display:none}.card,.dark,.flow div,.box,table{break-inside:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
-/* ---- site additions ---- */
-.cover .wrap{position:relative}
-.cover .logo{margin-bottom:22px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 4px}
-.stats div{background:rgba(251,249,243,.08);border:1px solid rgba(251,249,243,.25);border-radius:12px;padding:10px 6px;text-align:center}
-.stats b{display:block;font-family:var(--latin);font-size:clamp(24px,7vw,32px);color:#E0A235;line-height:1.1}
-.stats span{font-size:14px;opacity:.9}
-.tbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 16px -14px rgba(14,42,69,.5)}
-.tbar .in{max-width:760px;margin:0 auto;padding:10px 16px;display:grid;gap:8px}
+
+/* ===== v2：一次一題的閱讀器 ===== */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:760px;margin:0 auto;padding:10px 16px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--soft)}
-.seg button{border:0;border-radius:999px;min-height:42px;font:700 16px var(--sans);color:var(--head);background:transparent;cursor:pointer}
+.seg button{border:0;border-radius:999px;min-height:44px;font:700 16px var(--sans);color:var(--head);background:transparent;cursor:pointer}
 .seg button[aria-pressed=true]{background:#1A3D63;color:#FBF9F3}
-.row{display:flex;gap:8px;align-items:center}
-.row input{flex:1;min-height:44px;font:16px var(--sans);border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);color:var(--ink)}
-.ib{flex:none;min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--head);font:500 15px var(--sans);padding:0 12px;cursor:pointer;white-space:nowrap}
-.ib[aria-pressed=true]{background:#E0A235;border-color:#E0A235;color:#0E2A45}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips a{flex:none;font-size:15px;color:var(--head);text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--soft);min-height:36px;display:flex;align-items:center}
-.chips a .num{color:var(--sky);margin-right:4px}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #E0A235;outline-offset:2px}
+button{font-family:var(--sans)}
+button:focus-visible,a:focus-visible{outline:3px solid #E0A235;outline-offset:2px}
 .hidden{display:none!important}
-/* overview */
-.ov{display:grid;gap:8px;margin:14px 0 6px}
-.ov a{display:grid;grid-template-columns:2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;text-decoration:none;color:var(--ink);font-size:15px}
-.ov .num{color:var(--sky)}
-.ov .t{position:relative;background:var(--soft);border-radius:8px;height:30px;overflow:hidden}
-.ov .t i{position:absolute;inset:0 auto 0 0;background:light-dark(#d9e4ef,#24486f);border-radius:8px}
-.ov .t span{position:relative;line-height:30px;padding-left:10px;font-weight:500;color:var(--head)}
-.ov .v{text-align:right;font-family:var(--latin);font-weight:600;color:var(--head)}
-/* QA card */
-.qc{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:22px 0;overflow:hidden;scroll-margin-top:96px}
-.qc>header{background:#1A3D63;color:#FBF9F3;padding:16px 18px;display:flex;align-items:baseline;gap:10px}
-.qc>header .no{font:600 15px var(--latin);color:#E0A235}
-.qc>header h3{color:#FBF9F3;margin:0;font-size:24px}
-.qc>header small{font-size:14px;opacity:.88;display:block;line-height:1.6}
-.qc .b{padding:16px 18px 6px}
-.ask{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--head);border-left:3px solid #5E8CB5;padding:2px 0 2px 14px;margin:0 0 14px}
-.lab{display:inline-block;font-size:14px;font-weight:700;color:#1A3D63;background:light-dark(#E9E7E0,#FBF9F3);border-radius:6px;padding:2px 10px;margin:2px 0 8px}
-.tried{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.tried span{font-size:14px;background:var(--soft);border-radius:999px;padding:3px 10px}
-.tn{font-size:14px;opacity:.8;margin:0 0 14px}
-.sum{background:#1A3D63;color:#FBF9F3;border-radius:12px;padding:14px 16px;margin:6px 0 14px}
-.sum p{margin:0;font-family:var(--serif);font-size:19px;line-height:1.6}
-.sum small{display:block;color:#E0A235;font:600 13px var(--latin);margin-bottom:4px}
-.sum .tc{color:#E0A235}
-.more{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--head);font:700 16px var(--sans);cursor:pointer;margin-bottom:14px}
-.qs h4{font-family:var(--serif);font-size:18px;color:var(--head);margin:16px 0 8px}
-.qs ul{list-style:none;padding:0;margin:0}
-.qs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
-.qs li p{margin:0;font-size:17px;line-height:1.7}
-.qs li .tc{display:inline-block;font:600 13px var(--latin);color:var(--sky);margin-top:2px}
-.star{border:0;background:transparent;font-size:22px;line-height:1;width:44px;height:44px;cursor:pointer;color:light-dark(#b9bcc2,#5E8CB5)}
+.cover{padding:34px 0 30px}
+.cover h1{letter-spacing:-.025em;margin-bottom:10px}
+.cover .s{margin:0;font-size:16px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0}
+.stats div{border-top:2px solid #E0A235;padding-top:8px}
+.stats b{display:block;font:600 clamp(26px,7vw,32px)/1.1 var(--latin);color:#E0A235}
+.stats span{font-size:14px;opacity:.9}
+.pane{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.lead{font-size:17px;margin:0 0 18px}
+.lbl{font-size:14px;font-weight:700;color:var(--sky);margin:0 0 8px}
+/* keyword chips */
+.kws{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.kws button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--head);font-size:15px;cursor:pointer}
+.kws button[aria-pressed=true]{background:#1A3D63;border-color:#1A3D63;color:#FBF9F3;font-weight:700}
+.kws .fav{border-color:#E0A235}
+.kws .fav[aria-pressed=true]{background:#E0A235;border-color:#E0A235;color:#0E2A45}
+.hint{font-size:15px;color:var(--head);margin:4px 0 0;min-height:1.6em}
+.hint b{color:#E0A235}
+/* index list */
+.list{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list button{width:100%;display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:transparent;border:0;padding:16px 4px;cursor:pointer;color:var(--ink)}
+.list .no{font:600 22px var(--latin);color:#E0A235}
+.list .nm{display:block;font:700 19px/1.4 var(--serif);color:var(--head)}
+.list .ak{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.6;opacity:.8;margin-top:2px}
+.list .ct{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:#1A3D63;background:light-dark(#E9E7E0,#FBF9F3);border-radius:6px;padding:1px 8px}
+.list .ar{font-size:22px;color:var(--sky)}
+/* detail */
+.crumb{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.crumb button{border:0;background:transparent;color:var(--head);font-size:16px;font-weight:700;min-height:44px;padding:0;cursor:pointer}
+.crumb span{font:600 15px var(--latin);color:var(--sky)}
+.dt-no{font:600 .62em var(--latin);color:#E0A235;vertical-align:.15em}
+.dt h2{font-size:clamp(28px,7.5vw,36px);margin:2px 0 16px}
+.asq{font:700 20px/1.65 var(--serif);color:var(--head);margin:0 0 22px}
+.asq small{display:block;font:700 14px var(--sans);color:var(--sky);margin-bottom:4px}
+.sum{background:#1A3D63;color:#FBF9F3;border-radius:16px;padding:18px 18px 16px;margin:0 0 26px}
+.sum small{display:block;font-size:14px;font-weight:700;color:#E0A235;margin-bottom:6px}
+.sum p{margin:0;font:700 21px/1.6 var(--serif)}
+.acc{border-top:1px solid var(--line)}
+.acc>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:transparent;border:0;padding:15px 2px;text-align:left;cursor:pointer;color:var(--head);font:700 18px/1.45 var(--serif)}
+.acc>button i{font-style:normal;font:500 14px var(--sans);color:var(--sky);white-space:nowrap}
+.acc>button i::after{content:" ＋";color:#E0A235;font-weight:700}
+.acc>button[aria-expanded=true] i::after{content:" －"}
+.acc ul{list-style:none;padding:0 0 10px;margin:0}
+.acc li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:start;padding:8px 0 8px 14px;border-left:3px solid light-dark(#E9E7E0,#2A4A6E);margin-bottom:8px}
+.acc li p{margin:0;font-size:17px;line-height:1.75}
+.star{border:0;background:transparent;font-size:22px;line-height:1;width:44px;height:44px;cursor:pointer;color:light-dark(#c9cbd0,#5E8CB5)}
 .star[aria-pressed=true]{color:#E0A235}
-.map{font-size:15px;background:var(--soft);border-radius:12px;padding:10px 14px;margin:4px 0 16px}
-.map b{color:var(--head)}
-.map a{font-weight:700}
+.accs{border-bottom:1px solid var(--line);margin-bottom:24px}
+details.tried{background:var(--soft);border-radius:12px;padding:0 16px;margin-bottom:12px}
+details.tried summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--head);cursor:pointer;list-style:none}
+details.tried summary::after{content:"＋";margin-left:auto;color:#E0A235}
+details.tried[open] summary::after{content:"－"}
+details.tried ul{margin:0 0 8px;padding-left:1.2em}
+details.tried p{font-size:15px;opacity:.85;margin:0 0 14px}
+.more{display:grid;gap:10px;margin:0 0 24px}
+.more button,.pn button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--head);font-size:16px;font-weight:700;cursor:pointer;padding:8px 14px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.more small{display:block;font-weight:400;font-size:14px;opacity:.8}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pn button:last-child{justify-content:flex-end;text-align:right}
+.pn button:disabled{opacity:.35;cursor:default}
 mark{background:#E0A235;color:#0E2A45;border-radius:3px;padding:0 2px}
-.empty{text-align:center;padding:30px 0;opacity:.8}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0E2A45;color:#FBF9F3;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+.course{font-size:15px;opacity:.85;margin:0 0 18px}
+/* notes accordion */
+.nlist{border-top:1px solid var(--line)}
+.nsec{border-bottom:1px solid var(--line)}
+.nsec>button{width:100%;display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:12px;align-items:center;background:transparent;border:0;padding:16px 4px;text-align:left;cursor:pointer;color:var(--head)}
+.nsec>button .no{font:600 22px var(--latin);color:#E0A235}
+.nsec>button .nm{font:700 19px/1.4 var(--serif)}
+.nsec>button .ar{font-size:20px;color:#E0A235;font-weight:700}
+.nbody{padding:0 0 18px}
+.nbody section{padding:0}
+.nbody .chap,.nbody .hd,.nbody .rule{display:none}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(14,42,69,.45);display:flex;align-items:flex-end}
+.sheet .pnl{background:var(--bg);width:100%;max-width:760px;margin:0 auto;max-height:88vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:0 16px 30px;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.sheet .sh{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:10px;z-index:1}
+.sheet .sh b{font:700 19px var(--serif);color:var(--head)}
+.sheet .sh button{border:0;background:var(--soft);color:var(--head);border-radius:999px;min-height:40px;padding:0 16px;font-size:15px;font-weight:700;cursor:pointer}
+.sheet section{padding:0}
+.sheet .chap,.sheet .hd,.sheet .rule{display:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0E2A45;color:#FBF9F3;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:40}
 .toast.on{opacity:1}
-#notes section{scroll-margin-top:96px}
-.filters .in{max-width:760px;margin:0 auto;padding:12px 16px 4px;display:grid;gap:8px}
-.fl{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--sky)}
-.kwwrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.kws{display:contents}
-.hitrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.clr{flex:none;border:1px solid var(--line);background:var(--card);color:var(--head);border-radius:999px;min-height:36px;padding:0 12px;font:500 14px var(--sans);cursor:pointer}
-.kws button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #E0A235;background:var(--card);color:var(--head);font:500 15px var(--sans);cursor:pointer}
-.kws button[aria-pressed=true]{background:#E0A235;color:#0E2A45;font-weight:700}
-.back{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:15;border:0;border-radius:999px;background:#1A3D63;color:#FBF9F3;font:700 15px var(--sans);padding:12px 20px;min-height:48px;box-shadow:0 8px 24px -8px rgba(14,42,69,.6);cursor:pointer;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hits{margin:0;font-size:15px;font-weight:700;color:var(--head)}
-.hits b{color:#E0A235}
-.nfoot{font-size:14px;opacity:.8;margin-top:24px}
+footer{margin-top:0}
+.foot-note{font-size:14px;opacity:.75;margin:26px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="cover"><div class="wrap">
 <h1>高信任<br><em>團隊實戰</em></h1>
-<div class="chain" aria-label="高信任的因果鏈">
-<span>承認不懂</span><i>→</i><span>文化與氛圍</span><i>→</i><span class="g">高信任</span><i>→</i><span>試錯成本↓</span><i>→</i><span>幸福感↑</span><i>→</i><span class="g">人心</span>
-</div>
+<p class="s">主講 Rose 鄒開蓮｜主辦 Lulu 邦鉑科技｜協辦 白袍人生學院 張益豪醫師</p>
 <div class="stats">
 <div><b>170</b><span>則真實提問</span></div>
 <div><b>10</b><span>大類痛點</span></div>
 <div><b id="nq">0</b><span>句 Rose 金句</span></div>
 </div>
-<p class="s">主講 Rose 鄒開蓮｜主辦 Lulu 邦鉑科技｜協辦 白袍人生學院 張益豪醫師</p>
 </div></header>
 
-<div class="tbar"><div class="in">
+<div class="top"><div class="in">
 <div class="seg" role="group" aria-label="切換內容">
 <button type="button" data-v="qa" aria-pressed="true">十大痛點 QA</button>
 <button type="button" data-v="notes" aria-pressed="false">精煉筆記</button>
 </div>
-<div class="hitrow hidden" id="hitrow"><p class="hits" id="hits" role="status"></p><button class="clr" type="button" id="clr">✕ 清除</button></div>
-</div></div>
-<div class="filters"><div class="in">
-<p class="fl">關鍵字</p>
-<div class="kwwrap"><div class="kws" id="kws" role="group" aria-label="依關鍵字篩選"></div><button class="ib" type="button" id="fav" aria-pressed="false" title="只看收藏">★ 只看收藏 <span id="fc">0</span></button></div>
-<p class="fl">跳到</p>
-<div class="chips" id="chips"></div>
 </div></div>
 
-<main class="wrap" id="qa">
-<section style="padding-top:28px" id="intro">
-<div class="hd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12v8H8l-4 3z"/><path d="M16 9h4v8l-3-2h-6v-2"/></svg><h2>Rose 怎麼解這十題</h2></div>
-<hr class="rule">
-<p>報名時收到 170 則真實提問，歸納成十大類，由 Lulu 與張益豪醫師當晚逐題請教 Rose。點開每一類，看 Rose 的金句；按 ★ 收藏想帶回團隊的那句，再按上方 ★ 就能只看收藏。</p>
-<div class="ov" id="ov" aria-label="各類提問人數"></div>
-<p class="note">長條為該類合併的提問人數。</p>
-</section>
-<div id="cards"></div>
-<p class="empty hidden" id="none">沒有符合的內容，換個關鍵字試試。</p>
-<p class="nfoot">金句依講座原意濃縮。課程對應章節依 Rose 線上課程公開課綱整理。</p>
+<main id="qa" class="pane"></main>
+<main id="notes" class="pane hidden">
+<p class="lead">講座重點整理成十章，點章名展開。</p>
+<div class="nlist" id="nlist"></div>
+<p class="foot-note">金句依講座原意濃縮。課程對應章節依 Rose 線上課程公開課綱整理。</p>
 </main>
-
-<main class="wrap hidden" id="notes">
+<template id="notesSrc">
 
 
 <section id="s1">
@@ -553,8 +559,7 @@ mark{background:#E0A235;color:#0E2A45;border-radius:3px;padding:0 2px}
 </tbody></table>
 </section>
 
-<p class="empty hidden" id="none2">筆記裡沒有符合的內容，換個關鍵字試試。</p>
-</main>
+</template>
 
 <footer><div class="wrap">
 <p>《高信任團隊實戰》精煉筆記與 QA｜整理自 2026.11.25 線上講座。</p>
@@ -568,88 +573,94 @@ mark{background:#E0A235;color:#0E2A45;border-radius:3px;padding:0 2px}
 const D = JSON.parse(document.getElementById('data').textContent);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const hi = (s, kw) => { const e = esc(s); if (!kw) return e; const k = esc(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return e.replace(new RegExp(k, 'gi'), m => '<mark>' + m + '</mark>'); };
+const hi = (s, kw) => { const e = esc(s); if (!kw) return e; const k = esc(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return e.replace(new RegExp(k, 'g'), m => '<mark>' + m + '</mark>'); };
 let favs = {}; try { favs = JSON.parse(localStorage.getItem('htt-fav') || '{}') || {}; } catch (e) {}
-let view = 'qa', onlyFav = false, open = {}, curKw = '', back = null;
+const saveFav = () => { try { localStorage.setItem('htt-fav', JSON.stringify(favs)); } catch (e) {} };
 const KWS = ['主動', '溝通', '會議', '回饋', '信任', '衝突', '放手', '人才', '成長', '獎金', '離職', '文化'];
-function kwRender() { $('kws').innerHTML = KWS.map(k => `<button type="button" data-kw="${k}" aria-pressed="${curKw === k}">${k}</button>`).join(''); }
-function showBack() { let el = $('back'); if (!back) { el && el.remove(); return; } if (!el) { el = document.createElement('button'); el.id = 'back'; el.type = 'button'; el.className = 'back'; document.body.appendChild(el); } el.textContent = back.label; }
-const total = D.cats.reduce((a, c) => a + c.groups.reduce((b, g) => b + g.q.length, 0), 0);
-$('nq').textContent = total;
-const max = Math.max(...D.cats.map(c => c.n));
-$('ov').innerHTML = D.cats.map(c => `<a href="#t${+c.no}"><span class="num">${c.no}</span><span class="t"><i style="width:${c.n / max * 100}%"></i><span>${esc(c.name)}</span></span><span class="v">${c.n} 位</span></a>`).join('');
-function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
-function chips() {
-  $('chips').innerHTML = view === 'qa'
-    ? D.cats.map(c => `<a href="#t${+c.no}"><span class="num">${c.no}</span>${esc(c.name)}</a>`).join('')
-    : D.notes.map(n => `<a href="#${n[0]}"><span class="num">${n[1]}</span>${esc(n[2])}</a>`).join('');
+let kw = '', onlyFav = false, openG = {};
+const CATS = D.cats.map(c => {
+  const id = 't' + (+c.no);
+  const sum = c.groups.find(g => g.h.includes('一句話總結'));
+  const groups = c.groups.filter(g => !g.h.includes('一句話總結')).map((g, gi) => ({ h: g.h, q: g.q.map((q, qi) => ({ t: q[0], k: id + '-' + gi + '-' + qi })) }));
+  return { ...c, id, sum: sum ? sum.q[0][0] : '', groups };
+});
+$('nq').textContent = CATS.reduce((a, c) => a + c.groups.reduce((b, g) => b + g.q.length, 0) + (c.sum ? 1 : 0), 0);
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); }
+const hit = (c) => {
+  // number of matching quotes in a category for current filter
+  let n = 0;
+  c.groups.forEach(g => g.q.forEach(q => { if ((!kw || q.t.includes(kw) || g.h.includes(kw)) && (!onlyFav || favs[q.k])) n++; }));
+  if (kw && !onlyFav && c.sum.includes(kw)) n++;
+  const meta = kw && !onlyFav && (c.name + c.ask + c.tried.join('')).includes(kw);
+  return { n, show: (!kw && !onlyFav) || n > 0 || meta };
+};
+function kwBar() {
+  return `<p class="lbl">依關鍵字找</p><div class="kws">${KWS.map(k => `<button type="button" data-kw="${k}" aria-pressed="${kw === k}">${k}</button>`).join('')}<button type="button" class="fav" data-fav aria-pressed="${onlyFav}">★ 我的收藏 ${Object.keys(favs).length}</button></div>`;
 }
-function render() {
-  const kw = curKw;
-  let shown = 0;
-  $('cards').innerHTML = D.cats.map(c => {
-    const id = 't' + (+c.no);
-    const all = c.groups.filter(g => !g.h.includes('一句話總結'));
-    const sum = c.groups.find(g => g.h.includes('一句話總結'));
-    const match = s => !kw || s.toLowerCase().includes(kw.toLowerCase());
-    const groups = all.map((g, gi) => ({ h: g.h, q: g.q.map((q, qi) => ({ t: q[0], tc: q[1], k: id + '-' + gi + '-' + qi })).filter(q => match(q.t) || (kw && match(g.h))).filter(q => !onlyFav || favs[q.k]) })).filter(g => g.q.length);
-    const headHit = kw && (match(c.name) || match(c.ask) || match(c.tried.join('')) || (sum && match(sum.q[0][0])));
-    if (!groups.length && !(headHit && !onlyFav)) return '';
-    shown++;
-    const expanded = open[id] || !!kw || onlyFav;
-    const cnt = all.reduce((a, g) => a + g.q.length, 0);
-    return `<article class="qc" id="${id}"><header><span class="no">${c.no}/</span><h3>${hi(c.name, kw)}</h3></header><div class="b">
-      <span class="lab">主持人提問</span><p class="ask">${hi(c.ask, kw)}</p>
-      <span class="lab">大家試過</span><div class="tried">${c.tried.map(t => `<span>${hi(t, kw)}</span>`).join('')}</div><p class="tn">結果：${esc(c.triedNote)}</p>
-      ${sum ? `<div class="sum"><small>ROSE 一句話總結</small><p>「${hi(sum.q[0][0], kw)}」</p></div>` : ''}
-      <button class="more" type="button" data-t="${id}" aria-expanded="${expanded}">${expanded ? '收合 Rose 金句' : '展開 ' + cnt + ' 句 Rose 金句'}</button>
-      <div class="qs${expanded ? '' : ' hidden'}">${groups.map(g => `<h4>${hi(g.h, kw)}</h4><ul>${g.q.map(q => `<li><div><p>「${hi(q.t, kw)}」</p></div><button class="star" type="button" data-k="${q.k}" aria-pressed="${!!favs[q.k]}" aria-label="收藏這句">★</button></li>`).join('')}</ul>`).join('')}</div>
-      <div class="map"><b>課程對應</b>｜${esc(c.course)}<br><b>相關筆記</b>｜<a href="#${c.note[0]}" data-n="${c.note[0]}">第 ${c.note[1]} 章 ${esc(c.note[2])} →</a></div>
-    </div></article>`;
-  }).join('');
-  $('none').classList.toggle('hidden', shown > 0);
-  $('intro').classList.toggle('hidden', !!kw);
-  const qn = document.querySelectorAll('#cards .qs li').length;
-  $('fc').textContent = Object.keys(favs).filter(k => favs[k]).length;
-  // notes filter
-  let ns = 0;
-  document.querySelectorAll('#notes > section').forEach(s => { const ok = !kw || s.textContent.toLowerCase().includes(kw.toLowerCase()); s.classList.toggle('hidden', !ok); if (ok) ns++; });
-  $('none2').classList.toggle('hidden', ns > 0);
-  const hits = $('hits');
-  $('hitrow').classList.toggle('hidden', !kw);
-  if (kw) hits.innerHTML = view === 'qa' ? `「${esc(kw)}」找到 <b>${shown}</b> 類相關 QA、<b>${qn}</b> 句 Rose 金句` : `「${esc(kw)}」找到 <b>${ns}</b> 段筆記`;
+function renderIndex() {
+  const rows = CATS.map(c => ({ c, h: hit(c) })).filter(x => x.h.show);
+  const tip = onlyFav ? `只顯示你收藏的金句，共 <b>${Object.keys(favs).length}</b> 句` : kw ? `「${esc(kw)}」出現在 <b>${rows.length}</b> 題，點進去看重點` : '點一題，看 Rose 的回答';
+  $('qa').innerHTML = `${kwBar()}<p class="hint">${tip}</p>
+  <ul class="list">${rows.map(({ c, h }) => `<li><button type="button" data-open="${c.id}"><span class="no">${c.no}</span><span><span class="nm">${hi(c.name, kw)}</span><span class="ak">${hi(c.ask.replace(/^Rose，/, ''), kw)}</span>${(kw || onlyFav) && h.n ? `<span class="ct">${h.n} 句相關</span>` : ''}</span><span class="ar" aria-hidden="true">›</span></button></li>`).join('') || '<li style="padding:20px 0;opacity:.8">還沒有收藏。在每題的金句旁按 ★ 就能收藏。</li>'}</ul>`;
 }
-function toResults() {
-  const kw = curKw; if (!kw) return;
-  const tgt = view === 'qa' ? $('cards') : document.querySelector('#notes > section:not(.hidden)');
-  if (tgt) window.scrollTo({ top: tgt.getBoundingClientRect().top + window.scrollY - document.querySelector('.tbar').offsetHeight - 8, behavior: 'smooth' });
+function renderDetail(id) {
+  const i = CATS.findIndex(c => c.id === id); const c = CATS[i]; if (!c) return renderIndex();
+  const prev = CATS[i - 1], next = CATS[i + 1];
+  const groups = c.groups.map((g, gi) => ({ ...g, gi, q: g.q.filter(q => !onlyFav || favs[q.k]) })).filter(g => g.q.length);
+  const autoOpen = g => kw && (g.h.includes(kw) || g.q.some(q => q.t.includes(kw)));
+  $('qa').innerHTML = `<div class="crumb"><button type="button" data-home>‹ 十大題列表</button><span>${c.no} / 10</span></div>
+  <article class="dt"><h2><span class="dt-no">${c.no}/</span> ${esc(c.name)}</h2>
+  <p class="asq"><small>主持人提問</small>${hi(c.ask, kw)}</p>
+  ${c.sum ? `<div class="sum"><small>Rose 一句話總結</small><p>「${hi(c.sum, kw)}」</p></div>` : ''}
+  <p class="lbl">Rose 的重點（點標題展開）</p>
+  <div class="accs">${groups.map(g => { const k = c.id + '-' + g.gi, op = openG[k] ?? autoOpen(g); return `<div class="acc"><button type="button" data-g="${k}" aria-expanded="${!!op}">${hi(g.h, kw)}<i>${g.q.length} 句</i></button><ul${op ? '' : ' class="hidden"'}>${g.q.map(q => `<li><p>「${hi(q.t, kw)}」</p><button class="star" type="button" data-k="${q.k}" aria-pressed="${!!favs[q.k]}" aria-label="收藏這句">★</button></li>`).join('')}</ul></div>`; }).join('')}</div>
+  <details class="tried"><summary>大家試過哪些方法？</summary><ul>${c.tried.map(t => `<li>${hi(t, kw)}</li>`).join('')}</ul><p>結果：${esc(c.triedNote)}</p></details>
+  <p class="course">課程對應：${esc(c.course)}</p>
+  <div class="more"><button type="button" data-note="${c.note[0]}"><span>延伸閱讀：筆記第 ${c.note[1]} 章<small>${esc(c.note[2])}</small></span><span aria-hidden="true">›</span></button></div>
+  <div class="pn"><button type="button" ${prev ? `data-open="${prev.id}"` : 'disabled'}>‹ ${prev ? esc(prev.name) : '上一題'}</button><button type="button" ${next ? `data-open="${next.id}"` : 'disabled'}>${next ? esc(next.name) : '下一題'} ›</button></div></article>`;
 }
-function setView(v, top) {
-  view = v;
+function route() {
+  const h = location.hash.slice(1);
+  if (h === 'notes') { setView('notes'); return; }
+  setView('qa');
+  if (/^t\d+$/.test(h)) renderDetail(h); else renderIndex();
+}
+function setView(v) {
   document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   $('qa').classList.toggle('hidden', v !== 'qa'); $('notes').classList.toggle('hidden', v !== 'notes');
-  $('fav').classList.toggle('hidden', v !== 'qa');
-  chips(); render();
-  if (top) window.scrollTo({ top: document.querySelector('.cover').offsetHeight, behavior: 'smooth' });
 }
+const toTop = () => window.scrollTo({ top: document.querySelector('.cover').offsetHeight, behavior: 'smooth' });
+// notes accordion
+const src = document.createElement('div'); src.innerHTML = $('notesSrc').innerHTML;
+const SECS = [...src.querySelectorAll('section')];
+$('nlist').innerHTML = SECS.map((s, i) => { const no = s.querySelector('.chap')?.textContent.trim() || ''; const nm = s.querySelector('h2')?.textContent.trim() || ''; return `<div class="nsec"><button type="button" data-sec="${i}" aria-expanded="false"><span class="no">${no === 'CHECK' ? '✓' : esc(no)}</span><span class="nm">${esc(nm)}</span><span class="ar" aria-hidden="true">＋</span></button><div class="nbody hidden" id="nb${i}"></div></div>`; }).join('');
+function openSheet(secId) {
+  const s = SECS.find(x => x.id === secId); if (!s) return;
+  const el = document.createElement('div'); el.className = 'sheet'; el.id = 'sheet';
+  el.innerHTML = `<div class="pnl" role="dialog" aria-modal="true" aria-label="${esc(s.querySelector('h2').textContent)}"><div class="sh"><b>${esc(s.querySelector('h2').textContent)}</b><button type="button" data-close>✕ 關閉</button></div></div>`;
+  el.querySelector('.pnl').appendChild(s.cloneNode(true));
+  document.body.appendChild(el); document.body.style.overflow = 'hidden';
+}
+function closeSheet() { $('sheet')?.remove(); document.body.style.overflow = ''; }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-v],[data-t],[data-k],[data-n],[data-kw],#fav,#back,#clr,.chips a,.ov a');
-  if (!b) return;
-  if (b.id === 'clr') { curKw = ''; kwRender(); render(); }
-  else if (b.id === 'back') { const bk = back; back = null; showBack(); curKw = bk.kw; kwRender(); setView('qa'); open[bk.id] = true; render(); window.scrollTo({ top: bk.y, behavior: 'smooth' }); }
-  else if (b.dataset.kw) { curKw = curKw === b.dataset.kw ? '' : b.dataset.kw; kwRender(); render(); setTimeout(toResults, 50); }
-  else if (b.dataset.v) { if (b.dataset.v === 'qa') { back = null; showBack(); } setView(b.dataset.v, true); history.replaceState(null, '', '#' + b.dataset.v); }
-  else if (b.dataset.t) { open[b.dataset.t] = b.getAttribute('aria-expanded') !== 'true'; render(); }
-  else if (b.dataset.k) { favs[b.dataset.k] = !favs[b.dataset.k]; if (!favs[b.dataset.k]) delete favs[b.dataset.k]; try { localStorage.setItem('htt-fav', JSON.stringify(favs)); } catch (er) {} toast(favs[b.dataset.k] ? '已收藏' : '已取消收藏'); render(); }
-  else if (b.dataset.n) { e.preventDefault(); const card = b.closest('.qc'); back = { id: card.id, y: window.scrollY, kw: curKw, label: '← 回到 QA：' + card.querySelector('h3').textContent }; curKw = ''; kwRender(); showBack(); setView('notes'); document.getElementById(b.dataset.n)?.scrollIntoView({ behavior: 'smooth' }); }
-  else if (b.id === 'fav') { onlyFav = !onlyFav; b.setAttribute('aria-pressed', onlyFav); render(); }
-  else if (b.closest('.chips') || b.closest('.ov')) { const id = b.getAttribute('href').slice(1); if (id.startsWith('t')) open[id] = true; render(); e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
+  if (e.target.id === 'sheet') return closeSheet();
+  const b = e.target.closest('button,a'); if (!b) return;
+  const d = b.dataset;
+  if ('close' in d) closeSheet();
+  else if (d.v) { location.hash = d.v === 'notes' ? 'notes' : ''; if (d.v === 'qa') route(); toTop(); }
+  else if (d.open) { location.hash = d.open; toTop(); }
+  else if ('home' in d) { location.hash = ''; route(); toTop(); }
+  else if (d.kw) { kw = kw === d.kw ? '' : d.kw; onlyFav = false; route(); }
+  else if ('fav' in d) { onlyFav = !onlyFav; kw = ''; route(); }
+  else if (d.g) { openG[d.g] = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', openG[d.g]); b.nextElementSibling.classList.toggle('hidden', !openG[d.g]); }
+  else if (d.k) { if (favs[d.k]) delete favs[d.k]; else favs[d.k] = 1; saveFav(); b.setAttribute('aria-pressed', !!favs[d.k]); toast(favs[d.k] ? '已收藏，可在「我的收藏」找到' : '已取消收藏'); }
+  else if (d.note) openSheet(d.note);
+  else if (d.sec !== undefined) { const i = +d.sec, nb = $('nb' + i), op = b.getAttribute('aria-expanded') !== 'true'; if (op && !nb.innerHTML) nb.appendChild(SECS[i].cloneNode(true)); nb.classList.toggle('hidden', !op); b.setAttribute('aria-expanded', op); b.querySelector('.ar').textContent = op ? '－' : '＋'; }
+  else if (b.tagName === 'A' && b.getAttribute('href')?.startsWith('#s')) { e.preventDefault(); const i = SECS.findIndex(x => '#' + x.id === b.getAttribute('href')); const btn = document.querySelector(`[data-sec="${i}"]`); if (btn && btn.getAttribute('aria-expanded') !== 'true') btn.click(); btn?.scrollIntoView({ behavior: 'smooth' }); }
 });
-kwRender();
-const h = location.hash.slice(1);
-if (h === 'notes' || /^s\d+$|^cov$/.test(h)) setView('notes'); else setView('qa');
-render();
-if (h && document.getElementById(h)) setTimeout(() => document.getElementById(h).scrollIntoView(), 80);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+window.addEventListener('hashchange', () => { closeSheet(); route(); });
+route();
 }
 </script>
 </body>
