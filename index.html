@@ -620,7 +620,7 @@ function renderDetail(id) {
   const autoOpen = g => kw && (g.h.includes(kw) || g.q.some(q => q.t.includes(kw)));
   $('qa').innerHTML = `<div class="crumb"><button type="button" data-home>‹ 十大題列表</button><span>${c.no} / 10</span></div>
   <article class="dt"><h2><span class="dt-no">${c.no}/</span> ${esc(c.name)}</h2>
-  <p class="asq"><small>主持人提問</small>${hi(c.ask, kw)}</p>
+  <p class="asq"><small>主持人提問</small>${hi(c.ask.replace(/^Rose，/, ''), kw)}</p>
   ${c.sum ? `<div class="sum"><small>Rose 一句話總結</small><p>「${hi(c.sum, kw)}」</p></div>` : ''}
   <p class="lbl">Rose 的重點（點標題展開）</p>
   <div class="accs">${groups.map(g => { const k = c.id + '-' + g.gi, op = openG[k] ?? autoOpen(g); return `<div class="acc"><button type="button" data-g="${k}" aria-expanded="${!!op}">${hi(g.h, kw)}<i>${g.q.length} 句</i></button><ul${op ? '' : ' class="hidden"'}>${g.q.map(q => `<li><p>「${hi(q.t, kw)}」</p><button class="star" type="button" data-k="${q.k}" aria-pressed="${!!favs[q.k]}" aria-label="收藏這句">★</button></li>`).join('')}</ul></div>`; }).join('')}</div>
