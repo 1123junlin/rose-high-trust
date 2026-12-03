@@ -217,6 +217,32 @@ mark{background:#E0A235;color:#0E2A45;border-radius:3px;padding:0 2px}
 footer{margin-top:0}
 .foot-note{font-size:14px;opacity:.75;margin:26px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== 讀者回饋 ===== */
+.fb{max-width:760px;margin:0 auto;padding:10px 16px 44px}
+.fb .card{padding:22px 18px}
+.fb h2{font-size:clamp(24px,6.5vw,30px);margin:0 0 6px}
+.fb .s{font-size:16px;margin:0 0 18px;opacity:.85}
+.fb fieldset{border:0;padding:0;margin:0 0 18px}
+.fb legend,.fb label>span{display:block;font-size:16px;font-weight:700;color:var(--head);margin-bottom:8px}
+.rate{display:flex;gap:6px}
+.rate label{flex:1}
+.rate input{position:absolute;opacity:0;pointer-events:none}
+.rate label span{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:62px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:26px;line-height:1.1;color:light-dark(#c9cbd0,#5E8CB5);cursor:pointer;margin:0!important}
+.rate label span small{font:500 13px var(--sans);color:var(--ink);opacity:.8;margin-top:4px}
+.rate input:checked+span{border-color:#E0A235;background:#E0A235;color:#0E2A45}
+.rate input:checked+span small{color:#0E2A45;opacity:1}
+.rate input:focus-visible+span{outline:3px solid #E0A235;outline-offset:2px}
+.fb label{display:block;margin-bottom:16px}
+.fb select,.fb input[type=text],.fb textarea{width:100%;font:17px/1.6 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fb select{min-height:50px}
+.fb textarea{resize:vertical}
+.fb button[type=submit]{width:100%;min-height:54px;border:0;border-radius:999px;background:#1A3D63;color:#FBF9F3;font:700 18px var(--sans);cursor:pointer}
+.fb button[type=submit]:disabled{opacity:.6}
+.fb .err{color:#C0392B;font-size:15px;font-weight:700;min-height:1.5em;margin:0 0 8px}
+.fb .pv{font-size:14px;opacity:.75;margin:14px 0 0;line-height:1.6}
+.fb .done{text-align:center;padding:10px 0}
+.fb .done b{display:block;font:900 24px var(--serif);color:var(--head);margin-bottom:6px}
+.fb .done button{margin-top:10px;border:1px solid var(--line);background:transparent;color:var(--head);border-radius:999px;min-height:44px;padding:0 18px;font-size:15px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -577,6 +603,28 @@ footer{margin-top:0}
 
 </template>
 
+<section class="fb hidden" id="fb" aria-labelledby="fbT"><div class="card">
+<form id="fbForm" novalidate>
+<h2 id="fbT">這份筆記對你有幫助嗎？</h2>
+<p class="s">花 30 秒留下回饋，幫我們把下一場整理得更好。</p>
+<fieldset><legend>整體評分</legend>
+<div class="rate">
+<label><input type="radio" name="rate" value="1"><span>★<small>1</small></span></label>
+<label><input type="radio" name="rate" value="2"><span>★<small>2</small></span></label>
+<label><input type="radio" name="rate" value="3"><span>★<small>3</small></span></label>
+<label><input type="radio" name="rate" value="4"><span>★<small>4</small></span></label>
+<label><input type="radio" name="rate" value="5"><span>★<small>5</small></span></label>
+</div></fieldset>
+<label><span>收穫最多的一題</span><select name="q" id="fbQ"><option value="">（選一題）</option></select></label>
+<label><span>還想更深入了解哪個主題？（選填）</span><input type="text" name="want" maxlength="300"></label>
+<label><span>想對 Rose 或主辦說的話（選填）</span><textarea name="msg" rows="4" maxlength="1500"></textarea></label>
+<label><span>稱呼／單位（選填）</span><input type="text" name="who" maxlength="80"></label>
+<p class="err" id="fbErr" role="alert"></p>
+<button type="submit">送出回饋</button>
+<p class="pv">本頁會匿名記錄瀏覽、停留時間與點擊，只用來改善內容，不會蒐集可辨識個人的資料。</p>
+</form>
+<div class="done hidden" id="fbDone" role="status"><b>謝謝你的回饋！</b><p>我們會好好看每一則。</p><button type="button" id="fbAgain">再寫一則</button></div>
+</div></section>
 <footer><div class="wrap">
 <p>《高信任團隊實戰》精煉筆記與 QA<br>整理自 2026.11.25 線上講座。</p>
 <p>一群人一起打拼，走得更遠。</p>
@@ -710,6 +758,74 @@ document.addEventListener('click', e => {
   else if (d.sec !== undefined && b.getAttribute('aria-expanded') !== 'true') ev('open_note_chapter', { chapter: b.querySelector('.nm')?.textContent || d.sec });
   else if (d.v) ev('switch_tab', { tab: d.v === 'notes' ? '精煉筆記' : '十大痛點 QA' });
 }, true);
+}
+</script>
+<!-- 自有數據記錄：寫入 Google 試算表（網址在 assets/config.js，留空則完全不啟用） -->
+<script src="assets/config.js"></script>
+<script>
+{
+const URL_ = window.TRACK_URL || '';
+if (URL_) {
+const $ = id => document.getElementById(id);
+const DATA = JSON.parse($('data').textContent);
+const CAT = id => { const d = DATA.cats.find(c => 't' + (+c.no) === id); return d ? d.no + ' ' + d.name : id; };
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const store = (s, k) => { try { let v = s.getItem(k); if (!v) { v = rid(); s.setItem(k, v); } return v; } catch (e) { return rid(); } };
+const vid = store(localStorage, 'htt-vid'), sid = store(sessionStorage, 'htt-sid');
+const dev = /iPad|Tablet/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? '平板' : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? '手機' : '電腦';
+const src = (() => { const u = new URLSearchParams(location.search).get('utm_source'); if (u) return u; try { const h = new URL(document.referrer).hostname; return h && h !== location.hostname ? h.replace(/^www\./, '') : ''; } catch (e) { return ''; } })();
+let q = [];
+const log = (e, v, i, s, p) => q.push({ t: Date.now(), e, v: v || '', i: i || '', s, p });
+const send = body => { try { if (navigator.sendBeacon && navigator.sendBeacon(URL_, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {} fetch(URL_, { method: 'POST', mode: 'no-cors', keepalive: true, body }).catch(() => {}); };
+const flush = () => { if (!q.length) return; const ev = q; q = []; send(JSON.stringify({ vid, sid, dev, src, ev })); };
+setInterval(flush, 15000);
+
+// 畫面與停留時間（只算頁面在前景的時間）
+const viewName = () => { const h = location.hash.slice(1); return h === 'notes' ? '精煉筆記' : /^t\d+$/.test(h) ? 'QA ' + CAT(h) : '十大題目錄'; };
+let cur = '', since = 0, acc = 0, maxPct = 0;
+const pct = () => { const d = document.documentElement, m = d.scrollHeight - innerHeight; return m > 0 ? Math.min(100, Math.round(scrollY / m * 100)) : 100; };
+const pause = () => { if (since) { acc += Date.now() - since; since = 0; } };
+const report = () => { pause(); const s = Math.round(acc / 1000); if (cur && s > 0) log('停留', cur, '', Math.min(s, 1800), maxPct); acc = 0; };
+const enter = () => { report(); cur = viewName(); maxPct = pct(); since = document.hidden ? 0 : Date.now(); log('瀏覽', cur); };
+addEventListener('scroll', () => { const p = pct(); if (p > maxPct) maxPct = p; }, { passive: true });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { report(); flush(); } else since = Date.now(); });
+addEventListener('pagehide', () => { report(); flush(); });
+if (!sessionStorage.getItem('htt-in')) { try { sessionStorage.setItem('htt-in', '1'); } catch (e) {} log('進站'); }
+enter(); addEventListener('hashchange', enter);
+
+// 點擊（在頁面處理前先記下狀態）
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset, v = cur;
+  if (b.classList.contains('cta') || (b.tagName === 'A' && b.href.includes('hi.cw.com.tw'))) log('點報名課程', v, b.classList.contains('cta') ? '按鈕' : 'DM 圖片');
+  else if (d.open) log('點題目', v, CAT(d.open));
+  else if (d.kw) { if (b.getAttribute('aria-pressed') !== 'true') log('點關鍵字', v, d.kw); }
+  else if ('fav' in d) { if (b.getAttribute('aria-pressed') !== 'true') log('看收藏', v); }
+  else if (d.k) log(b.getAttribute('aria-pressed') === 'true' ? '取消收藏' : '收藏金句', v, (b.previousElementSibling?.textContent || '').replace(/^「|」$/g, '').slice(0, 110));
+  else if (d.g) { if (b.getAttribute('aria-expanded') !== 'true') log('展開重點', v, b.childNodes[0]?.textContent?.trim() || d.g); }
+  else if (d.note) log('延伸閱讀', v, b.querySelector('small')?.textContent || d.note);
+  else if (d.sec !== undefined) { if (b.getAttribute('aria-expanded') !== 'true') log('開筆記章節', v, b.querySelector('.nm')?.textContent || d.sec); }
+  else if (d.v) log('切換分頁', v, d.v === 'notes' ? '精煉筆記' : '十大痛點 QA');
+}, true);
+
+// 讀者回饋
+const fb = $('fb'), form = $('fbForm'), done = $('fbDone'), err = $('fbErr');
+$('fbQ').insertAdjacentHTML('beforeend', DATA.cats.map(c => `<option>${c.no} ${c.name}</option>`).join('') + '<option>精煉筆記</option>');
+fb.classList.remove('hidden');
+const showDone = on => { form.classList.toggle('hidden', on); done.classList.toggle('hidden', !on); };
+try { if (localStorage.getItem('htt-fb')) showDone(true); } catch (e) {}
+$('fbAgain').addEventListener('click', () => { form.reset(); err.textContent = ''; showDone(false); });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(form), rate = f.get('rate');
+  if (!rate) { err.textContent = '請先點選 1–5 顆星的評分'; return; }
+  err.textContent = '';
+  const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = '送出中…';
+  fetch(URL_, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ type: 'feedback', vid, dev, rate: +rate, q: f.get('q'), want: f.get('want'), msg: f.get('msg'), who: f.get('who') }) })
+    .then(() => { try { localStorage.setItem('htt-fb', '1'); } catch (x) {} showDone(true); })
+    .catch(() => { err.textContent = '網路好像斷了，請稍後再送一次'; })
+    .finally(() => { btn.disabled = false; btn.textContent = '送出回饋'; });
+});
+}
 }
 </script>
 </body>

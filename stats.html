@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>數據儀表板｜高信任團隊實戰</title>
+<style>
+:root{color-scheme:light dark;--serif:"Songti TC","Noto Serif TC",PMingLiU,serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;--latin:"Avenir Next","Helvetica Neue",Arial,-apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;
+--bg:light-dark(#FBF9F3,#0E2A45);--ink:light-dark(#2E343A,#FBF9F3);--card:light-dark(#FFFFFF,#163556);--line:light-dark(#E9E7E0,#2A4A6E);--head:light-dark(#1A3D63,#FBF9F3);--soft:light-dark(#F1EEE6,#12304F);--bar:light-dark(#5E8CB5,#7FA8CF);--muted:light-dark(#6b7177,#b5c6d8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--sans);-webkit-text-size-adjust:100%}
+.w{max-width:760px;margin:0 auto;padding:0 16px 48px}
+header{background:linear-gradient(160deg,#1A3D63,#0E2A45 75%);color:#FBF9F3;padding:24px 0 22px;margin-bottom:18px}
+header h1{font:900 clamp(28px,8vw,36px)/1.25 var(--serif);margin:0}
+header p{margin:6px 0 0;opacity:.85;font-size:15px}
+header a{color:#E0A235}
+h2{font:900 22px/1.4 var(--serif);color:var(--head);margin:30px 0 4px}
+.sub{font-size:15px;color:var(--muted);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.login label{display:block;font-weight:700;color:var(--head);margin-bottom:8px}
+.login input{width:100%;font:18px var(--sans);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.btn{min-height:50px;border:0;border-radius:999px;background:#1A3D63;color:#FBF9F3;font:700 17px var(--sans);padding:0 20px;cursor:pointer}
+.login .btn{width:100%;margin-top:12px}
+.err{color:#C0392B;font-weight:700;margin:10px 0 0;min-height:1.4em}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--soft);position:sticky;top:8px;z-index:2}
+.seg button{border:0;border-radius:999px;min-height:46px;font:700 16px var(--sans);color:var(--head);background:transparent;cursor:pointer}
+.seg button[aria-pressed=true]{background:#1A3D63;color:#FBF9F3}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font:700 30px/1.15 var(--latin);color:var(--head)}
+.kpi span{font-size:15px;color:var(--muted)}
+.kpi div.hl{background:#1A3D63;border-color:#1A3D63}.kpi div.hl b{color:#E0A235}.kpi div.hl span{color:#FBF9F3;opacity:.9}
+/* 每日趨勢 */
+.trend{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line);padding-top:8px}
+.trend button{flex:1;height:100%;display:flex;align-items:flex-end;border:0;background:transparent;padding:0;cursor:pointer}
+.trend i{display:block;width:100%;min-height:2px;background:var(--bar);border-radius:4px 4px 0 0}
+.trend button:hover i,.trend button:focus-visible i{background:#E0A235}
+.tx{display:flex;justify-content:space-between;font:14px var(--latin);color:var(--muted);margin-top:6px}
+.tip{font-size:16px;color:var(--head);font-weight:700;min-height:1.6em;margin:8px 0 0}
+/* 橫條 */
+.rows{display:grid;gap:12px}
+.row{display:grid;gap:4px}
+.row .t{display:flex;justify-content:space-between;gap:10px;font-size:16px;line-height:1.45}
+.row .t span:first-child{color:var(--ink)}
+.row .t b{font:700 16px var(--latin);color:var(--head);white-space:nowrap}
+.row .tr{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.row .tr i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.row .m{font-size:14px;color:var(--muted)}
+.empty{color:var(--muted);font-size:16px;margin:0}
+.msg{border-top:1px solid var(--line);padding:12px 0}
+.msg:first-child{border-top:0;padding-top:0}
+.msg .h{font-size:14px;color:var(--muted)}
+.msg .st{color:#E0A235;letter-spacing:1px}
+.msg p{margin:4px 0 0;font-size:16px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.foot a,.foot button{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--head);font:700 16px var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;padding:0 16px}
+.hidden{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #E0A235;outline-offset:2px}
+@media(min-width:640px){.kpi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="w" style="padding-bottom:0">
+<h1>數據儀表板</h1>
+<p>高信任團隊實戰｜筆記與 QA ・ <a href="./">回到網站</a></p>
+</div></header>
+<div class="w">
+<div id="login" class="card login hidden">
+<form id="lf"><label for="key">管理密碼</label>
+<input id="key" type="password" autocomplete="current-password">
+<button class="btn" type="submit">查看數據</button>
+<p class="err" id="err" role="alert"></p></form>
+</div>
+<p id="nocfg" class="card hidden">還沒設定數據網址。請先把 Google Apps Script 的網頁應用程式網址貼到 <b>assets/config.js</b>。</p>
+<div id="app" class="hidden">
+<div class="seg" role="group" aria-label="時間範圍">
+<button type="button" data-d="7" aria-pressed="true">近 7 天</button>
+<button type="button" data-d="30" aria-pressed="false">近 30 天</button>
+<button type="button" data-d="0" aria-pressed="false">全部</button>
+</div>
+<p class="tip" id="load" role="status"></p>
+<div id="out"></div>
+<div class="foot"><a id="sheet" href="#" target="_blank" rel="noopener">開啟試算表</a><button type="button" id="out-btn">登出</button></div>
+</div>
+</div>
+<script src="assets/config.js"></script>
+<script>
+{
+const URL_ = window.TRACK_URL || '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const n = x => (+x || 0).toLocaleString('zh-TW');
+const dur = s => { s = +s || 0; return s < 60 ? s + ' 秒' : Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒'; };
+let key = ''; try { key = localStorage.getItem('htt-admin') || ''; } catch (e) {}
+let days = 7;
+
+function bars(list, fmt, meta) {
+  if (!list || !list.length) return '<p class="empty">還沒有資料</p>';
+  const max = Math.max(...list.map(x => x.n));
+  return `<div class="rows">${list.map(x => `<div class="row"><div class="t"><span>${esc(x.k)}</span><b>${fmt ? fmt(x) : n(x.n)}</b></div><div class="tr"><i style="width:${Math.max(2, x.n / max * 100)}%"></i></div>${meta ? `<div class="m">${meta(x)}</div>` : ''}</div>`).join('')}</div>`;
+}
+function sec(title, sub, body) { return `<h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}<div class="card">${body}</div>`; }
+
+function render(r) {
+  const k = r.kpi;
+  const max = Math.max(1, ...r.trend.map(t => t.views));
+  const tr = r.trend.length ? `<div class="trend" role="img" aria-label="每日瀏覽次數">${r.trend.map(t => `<button type="button" data-tip="${t.d.slice(5).replace('-', '/')}：${t.views} 次瀏覽、${t.visitors} 位訪客" aria-label="${t.d} ${t.views} 次瀏覽"><i style="height:${t.views / max * 100}%"></i></button>`).join('')}</div>
+    <div class="tx"><span>${r.trend[0].d.slice(5).replace('-', '/')}</span><span>${r.trend[r.trend.length - 1].d.slice(5).replace('-', '/')}</span></div><p class="tip" id="tip">點長條看當天數字</p>` : '<p class="empty">還沒有資料</p>';
+  const qa = r.screens.map(s => ({ k: s.k, n: s.views, sec: s.avgSec, scroll: s.scroll }));
+  const stars = r.ratings.map((c, i) => ({ k: '★'.repeat(i + 1), n: c })).reverse();
+  $('out').innerHTML = `
+  <div class="kpi">
+    <div class="hl"><b>${n(k.visitors)}</b><span>訪客</span></div>
+    <div><b>${n(k.views)}</b><span>畫面瀏覽</span></div>
+    <div><b>${dur(k.avgSessionSec)}</b><span>每次平均停留</span></div>
+    <div><b>${n(k.signup)}</b><span>點報名課程</span></div>
+    <div><b>${n(k.sessions)}</b><span>造訪次數</span></div>
+    <div><b>${dur(k.avgViewSec)}</b><span>每個畫面平均停留</span></div>
+    <div><b>${n(k.feedback)}</b><span>則回饋</span></div>
+    <div><b>${k.avgRating || '–'}</b><span>平均評分（5 分）</span></div>
+  </div>
+  ${sec('每日瀏覽', '', tr)}
+  ${sec('各畫面表現', '依瀏覽次數排序；下方是平均停留時間與平均捲動深度', bars(qa, x => n(x.n) + ' 次', x => `平均停留 ${dur(x.sec)} ・ 捲動 ${x.scroll}%`))}
+  ${sec('點擊行為', '', bars(r.clicks, x => n(x.n) + ' 次'))}
+  ${sec('熱門關鍵字', '', bars(r.keywords, x => n(x.n) + ' 次'))}
+  ${sec('最多人收藏的金句', '已扣除取消收藏', bars(r.favQuotes, x => n(x.n) + ' 人'))}
+  ${sec('被打開的筆記章節', '含從題目點「延伸閱讀」', bars(r.notes, x => n(x.n) + ' 次'))}
+  ${sec('從哪裡來', '依每次造訪的來源網站或 utm_source', bars(r.sources.map(x => ({ ...x, k: x.k || '直接開啟' })), x => n(x.n) + ' 次'))}
+  ${sec('使用裝置', '', bars(r.devices, x => n(x.n) + ' 次'))}
+  ${sec('回饋評分', `共 ${n(k.feedback)} 則，平均 ${k.avgRating || '–'} 分`, k.feedback ? bars(stars, x => n(x.n) + ' 則') : '<p class="empty">還沒有回饋</p>')}
+  ${sec('收穫最多的一題', '讀者回饋中的選擇', bars(r.favQ, x => n(x.n) + ' 票'))}
+  ${sec('讀者留言', '最新 50 則', r.messages.length ? r.messages.map(m => `<div class="msg"><div class="h">${esc(m.d)} ・ <span class="st">${'★'.repeat(+m.rate || 0)}</span>${m.who ? ' ・ ' + esc(m.who) : ''}${m.q ? ' ・ ' + esc(m.q) : ''}</div>${m.msg ? `<p>${esc(m.msg)}</p>` : ''}${m.want ? `<p><b>想深入：</b>${esc(m.want)}</p>` : ''}</div>`).join('') : '<p class="empty">還沒有留言</p>')}`;
+  if (r.sheetUrl) $('sheet').href = r.sheetUrl; else $('sheet').classList.add('hidden');
+}
+
+function load() {
+  $('load').textContent = '讀取中…';
+  fetch(URL_ + '?key=' + encodeURIComponent(key) + '&days=' + days)
+    .then(r => r.json())
+    .then(r => {
+      if (!r.ok) { try { localStorage.removeItem('htt-admin'); } catch (e) {} key = ''; show('login'); $('err').textContent = r.error || '密碼錯誤'; return; }
+      try { localStorage.setItem('htt-admin', key); } catch (e) {}
+      show('app'); $('load').textContent = ''; render(r);
+    })
+    .catch(() => { $('load').textContent = '讀取失敗，請檢查網路或稍後再試'; });
+}
+function show(id) { ['login', 'app', 'nocfg'].forEach(x => $(x).classList.toggle('hidden', x !== id)); if (id === 'login') $('key').focus(); }
+
+$('lf').addEventListener('submit', e => { e.preventDefault(); key = $('key').value.trim(); if (!key) return; $('err').textContent = ''; show('app'); load(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.d !== undefined) { days = +b.dataset.d; document.querySelectorAll('[data-d]').forEach(x => x.setAttribute('aria-pressed', x === b)); load(); }
+  else if (b.dataset.tip) $('tip').textContent = b.dataset.tip;
+  else if (b.id === 'out-btn') { try { localStorage.removeItem('htt-admin'); } catch (x) {} key = ''; $('key').value = ''; show('login'); }
+});
+document.addEventListener('mouseover', e => { const b = e.target.closest('[data-tip]'); if (b) $('tip').textContent = b.dataset.tip; });
+if (!URL_) show('nocfg'); else if (key) { show('app'); load(); } else show('login');
+}
+</script>
+</body>
+</html>
