@@ -3,15 +3,14 @@
  *
  * 用法：
  * 1. 新建一個 Google 試算表 → 擴充功能 → Apps Script，把這整份貼上（取代原本內容）
- * 2. 把下面 ADMIN_KEY 改成你自己的密碼（看儀表板時要輸入）
+ * 2. 上方選擇函式 setup → 執行一次（完成授權，並自動產生儀表板密碼，放在「設定」分頁 B1，可自行修改）
  * 3. 部署 → 新增部署作業 → 類型「網頁應用程式」
  *    執行身分：我　／　誰可以存取：所有人 → 部署，複製「網頁應用程式網址」
  * 4. 把網址貼到網站的 assets/config.js
  *
- * 試算表會自動建立兩個分頁：「事件紀錄」「讀者回饋」
+ * 試算表會自動建立分頁：「事件紀錄」「讀者回饋」「設定」
  */
 
-const ADMIN_KEY = '請改成你自己的密碼';
 const TZ = 'Asia/Taipei';
 
 const SHEETS = {
@@ -32,8 +31,23 @@ function sheet_(k) {
   return s;
 }
 
-/** 可在編輯器手動執行一次，先建立分頁並完成授權 */
-function setup() { sheet_('ev'); sheet_('fb'); }
+/** 儀表板密碼：放在「設定」分頁 B1，第一次執行 setup 時自動產生 */
+function key_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let s = ss.getSheetByName('設定');
+  if (!s) {
+    s = ss.insertSheet('設定');
+    s.getRange('A1:A2').setValues([['儀表板密碼'], ['說明']]).setFontWeight('bold');
+    s.getRange('B2').setValue('打開網站 stats.html 時輸入 B1 的密碼。想換密碼直接改 B1（至少 8 個字）。');
+    s.setColumnWidth(1, 120); s.setColumnWidth(2, 420);
+  }
+  let k = String(s.getRange('B1').getValue() || '').trim();
+  if (!k) { k = Utilities.getUuid().replace(/-/g, '').slice(0, 12); s.getRange('B1').setNumberFormat('@').setValue(k); }
+  return k;
+}
+
+/** 在編輯器手動執行一次：建立分頁、產生密碼並完成授權 */
+function setup() { sheet_('ev'); sheet_('fb'); key_(); }
 
 // 文字清理：限制長度，並避免以 = + - @ 開頭被試算表當成公式
 function txt_(v, n) {
@@ -72,7 +86,8 @@ function doPost(e) {
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
-  if (!p.key || p.key !== ADMIN_KEY || ADMIN_KEY === '請改成你自己的密碼') return out_({ ok: false, error: '密碼錯誤，或後端還沒設定 ADMIN_KEY' });
+  const k = key_();
+  if (!p.key || k.length < 8 || p.key !== k) return out_({ ok: false, error: '密碼錯誤（密碼在試算表「設定」分頁 B1）' });
   const ev = sheet_('ev').getDataRange().getValues().slice(1);
   const fb = sheet_('fb').getDataRange().getValues().slice(1);
   const days = Math.max(0, Math.round(+p.days || 0));
