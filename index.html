@@ -679,5 +679,38 @@ window.addEventListener('hashchange', () => { closeSheet(); route(); });
 route();
 }
 </script>
+<!-- 網站數據：Google Analytics 4（GA_ID 留空則完全不載入） -->
+<script>
+{
+const GA_ID = '';
+if (GA_ID) {
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', GA_ID, { send_page_view: false });
+}
+const ev = (name, p) => { if (GA_ID && window.gtag) gtag('event', name, p || {}); };
+const CAT = id => { const d = JSON.parse(document.getElementById('data').textContent).cats.find(c => 't' + (+c.no) === id); return d ? d.no + ' ' + d.name : id; };
+// 每切換一個畫面記一次瀏覽，GA 會依此計算各題的停留時間
+function pv() {
+  const h = location.hash.slice(1);
+  const title = h === 'notes' ? '精煉筆記' : /^t\d+$/.test(h) ? 'QA ' + CAT(h) : '十大題目錄';
+  ev('page_view', { page_title: title, page_location: location.href.split('#')[0] + (h ? '#' + h : ''), page_path: location.pathname + (h ? '#' + h : '') });
+}
+pv(); window.addEventListener('hashchange', pv);
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
+  if (b.classList.contains('cta') || (b.tagName === 'A' && b.href.includes('hi.cw.com.tw'))) ev('course_signup_click', { link_type: b.classList.contains('cta') ? '按鈕' : 'DM 圖片' });
+  else if (d.open) ev('select_question', { question: CAT(d.open) });
+  else if (d.kw) ev('select_keyword', { keyword: d.kw });
+  else if ('fav' in d) ev('view_favorites');
+  else if (d.k) ev('favorite_quote', { quote_id: d.k, quote_text: (b.previousElementSibling?.textContent || '').slice(0, 90), action: b.getAttribute('aria-pressed') === 'true' ? '取消' : '收藏' });
+  else if (d.g) ev('expand_point', { point: b.childNodes[0]?.textContent?.trim() || d.g, question: CAT(d.g.split('-')[0]) });
+  else if (d.note) ev('open_note', { chapter: d.note, from_question: CAT(location.hash.slice(1)) });
+  else if (d.sec !== undefined && b.getAttribute('aria-expanded') !== 'true') ev('open_note_chapter', { chapter: b.querySelector('.nm')?.textContent || d.sec });
+  else if (d.v) ev('switch_tab', { tab: d.v === 'notes' ? '精煉筆記' : '十大痛點 QA' });
+}, true);
+}
+</script>
 </body>
 </html>
